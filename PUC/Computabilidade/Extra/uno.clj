@@ -94,7 +94,7 @@
       clojure.string/trim
       clojure.string/lower-case))
 
-(defn- ask-for-input [game-state]
+(defn- ask-for-input! [game-state]
   (loop []
     (flush)
     (let [input (sanitize-input (read-line))]
@@ -134,7 +134,7 @@
   (cond
     (is-game-over? game-state) ()
 
-    (= 0 (next-player game-state)) (let [action (try-get-action-from (ask-for-input game-state) game-state)]
+    (= 0 (next-player game-state)) (let [action (try-get-action-from (ask-for-input! game-state) game-state)]
                                       (recur (next-game-state game-state action)))
 
     :else (recur (next-game-state game-state (random-action-strategy game-state)))))
